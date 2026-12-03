@@ -27,6 +27,7 @@ export default BlogPage */
 import { Suspense } from "react"
 import { notFound } from "next/navigation"
 import { getBlogById } from "../../services/blogs"
+import { likeBlogAction } from "../../actions/blogs"
 
 const BlogDetails = async ({
   params,
@@ -46,6 +47,10 @@ const BlogDetails = async ({
       <p>Author: {blog.author}</p>
       <p>URL: {blog.url}</p>
       <p>Likes: {blog.likes}</p>
+      <form action={likeBlogAction}>
+        <input type="hidden" name="id" value={blog.id} />
+        <button type="submit">Like</button>
+      </form>
     </div>
   )
 }
