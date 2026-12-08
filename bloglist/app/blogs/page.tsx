@@ -8,10 +8,12 @@ const BlogList = async ({
   searchParams: Promise<{ filter?: string }>
 }) => {
   const { filter } = await searchParams
-  const blogs = getBlogs()
-  .filter((blog) =>
-    blog.title.toLowerCase().includes(filter?.toLowerCase() || "")
-  )
+  const allBlogs = await getBlogs()
+  
+  const blogs = allBlogs
+    .filter((blog) =>
+      blog.title.toLowerCase().includes(filter?.toLowerCase() || "")
+    )
   .sort((a, b) => b.likes - a.likes)
 
   return (

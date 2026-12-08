@@ -1,36 +1,13 @@
-const blogs = [
-  {
-    id: 1,
-    title: "FSO Journey",
-    author: "Bitti Nikkari",
-    url: "https://example.com/",
-    likes: 9,
-  },
-  {
-    id: 2,
-    title: "Next.js tips",
-    author: "Ville Vinkkaaja",
-    url: "https://example.com/next.js",
-    likes: 5,
-  },
-  {
-    id: 3,
-    title: "Use Server",
-    author: "Seppo Serveri",
-    url: "https://example.com/userver",
-    likes: 12,
-  },
-]
+import { db } from "../../db"
+import { blogs } from "../../db/schema"
+import { eq, sql } from "drizzle-orm"
 
-let nextId = 4
-
-export const getBlogs = () => {
-  return blogs
+export const getBlogs = async () => {
+  return await db.select().from(blogs)
 }
 
-export const addBlog = (title: string, author: string, url: string) => {
-  blogs.push({
-    id: nextId++,
+export const addBlog = async (title: string, author: string, url: string) => {
+  await db.insert(blogs).values({
     title,
     author,
     url,
@@ -38,14 +15,14 @@ export const addBlog = (title: string, author: string, url: string) => {
   })
 }
 
-export const getBlogById = (id: number) => {
-  return blogs.find((blog) => blog.id === id)
+export const getBlogById = async (id: number) => {
+  const [blog] = await db.select().from(blogs).where(eq(blogs.id, id))
+  return blog
 }
 
-export const likeBlog = (id: number) => {
-  const blog = blogs.find((blog) => blog.id === id)
-
-  if (blog) {
-    blog.likes += 1
-  }
+export const likeBlog = async (id: number) => {
+  await db
+    .update(blogs)
+    .set({ likes: sql`${blogs.likes} + 1` })
+    .where(eq(blogs.id, id))
 }
