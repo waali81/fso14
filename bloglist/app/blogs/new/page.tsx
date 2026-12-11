@@ -1,4 +1,4 @@
-import { createBlog } from "../../actions/blogs"
+import { createBlog } from "@/app/actions/blogs"
 
 const NewBlog = () => {
   return (

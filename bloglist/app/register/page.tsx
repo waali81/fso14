@@ -8,7 +8,7 @@ export default function RegisterPage() {
         <div>
           <label>
             Username
-            <input type="text" name="username" required />
+            <input type="text" name="username" autoComplete="username" required />
           </label>
         </div>
         <div>
@@ -20,7 +20,7 @@ export default function RegisterPage() {
         <div>
           <label>
             Password
-            <input type="password" name="password" required />
+            <input type="password" name="password" autoComplete="new-password" required />
           </label>
         </div>
         <button type="submit">Register</button>

@@ -1,7 +1,7 @@
 "use server"
 
 import { redirect } from "next/navigation"
-import { addBlog, likeBlog } from "../services/blogs"
+import { addBlog, likeBlog } from "@/app/services/blogs"
 import { revalidatePath } from "next/cache"
 import { auth } from "@/auth"
 

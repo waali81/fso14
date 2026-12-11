@@ -34,13 +34,13 @@ export default function LoginPage() {
         <div>
           <label>
             Username
-            <input type="text" name="username" required />
+            <input type="text" name="username" autoComplete="username" required />
           </label>
         </div>
         <div>
           <label>
             Password
-            <input type="password" name="password" required />
+            <input type="password" name="password" autoComplete="current-password" required />
           </label>
         </div>
         <button type="submit">Login</button>

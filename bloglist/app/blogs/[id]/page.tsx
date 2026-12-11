@@ -1,7 +1,7 @@
 import { Suspense } from "react"
 import { notFound } from "next/navigation"
-import { getBlogById } from "../../services/blogs"
-import { likeBlogAction } from "../../actions/blogs"
+import { getBlogById } from "@/app/services/blogs"
+import { likeBlogAction } from "@/app/actions/blogs"
 
 const BlogDetails = async ({
   params,

@@ -1,5 +1,5 @@
-import { db } from "../../db"
-import { blogs } from "../../db/schema"
+import { db } from "@/db"
+import { blogs } from "@/db/schema"
 import { eq, sql } from "drizzle-orm"
 import { getCurrentUser } from "./session"
 

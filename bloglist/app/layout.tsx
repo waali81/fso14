@@ -1,5 +1,5 @@
-import AuthSessionProvider from "./components/SessionProvider"
-import NavBar from "./components/NavBar"
+import AuthSessionProvider from "@/app/components/SessionProvider"
+import NavBar from "@/app/components/NavBar"
 
 export default function RootLayout({
   children,
