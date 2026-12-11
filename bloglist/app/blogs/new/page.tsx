@@ -1,6 +1,16 @@
 import { createBlog } from "@/app/actions/blogs"
+import { auth } from "@/auth"
+import { redirect } from "next/navigation"
 
-const NewBlog = () => {
+export const instant = false
+
+const NewBlog = async () => {
+  const session = await auth()
+
+  if (!session) {
+    redirect("/login")
+  }
+
   return (
     <div>
       <h2>Create a new blog</h2>
