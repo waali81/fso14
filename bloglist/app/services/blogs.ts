@@ -1,17 +1,25 @@
 import { db } from "../../db"
 import { blogs } from "../../db/schema"
 import { eq, sql } from "drizzle-orm"
+import { getCurrentUser } from "./session"
 
 export const getBlogs = async () => {
   return await db.select().from(blogs)
 }
 
 export const addBlog = async (title: string, author: string, url: string) => {
+  const user = await getCurrentUser()
+
+  if (!user) {
+    throw new Error("Not logged in")
+  }
+  
   await db.insert(blogs).values({
     title,
     author,
     url,
     likes: 0,
+    userId: user.id,
   })
 }
 

@@ -15,6 +15,13 @@
       "when": 1796720613988,
       "tag": "0001_bizarre_sinister_six",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796969858540,
+      "tag": "0002_overjoyed_justin_hammer",
+      "breakpoints": true
     }
   ]
 }
