@@ -1,35 +1,45 @@
 "use client"
 
-import { useActionState } from "react"
+import { useActionState, useEffect, useRef } from "react"
+import { useRouter } from "next/navigation"
+import { useNotification } from "@/app/components/NotificationContext"
 import { createBlog } from "@/app/actions/blogs"
 
-const initialState: {
-  errors: {
-    title?: string
-    author?: string
-    url?: string
-  }
-  values: {
-    title: string
-    author: string
-    url: string
-  }
-} = {
-  errors: {},
-  values: {
-    title: "",
-    author: "",
-    url: "",
-  },
-}
-
 const NewBlogForm = () => {
-  const [state, formAction] = useActionState(createBlog, initialState)
+  const [state, formAction] = useActionState(createBlog, {
+    errors: {},
+    values: {
+      title: "",
+      author: "",
+      url: "",
+    },
+    success: false,
+  })
+  const router = useRouter()
+  const { showNotification } = useNotification()
+  const handledSuccess = useRef(false)
+  const formRef = useRef<HTMLFormElement>(null)
+
+  useEffect(() => {
+    if (state.success && !handledSuccess.current) {
+      handledSuccess.current = true
+      formRef.current?.reset()
+      showNotification("Blog created successfully", "success")
+      router.push("/blogs")
+    }
+  }, [state, showNotification, router])
 
   return (
     <div>
       <h2>Create a new blog</h2>
-      <form action={formAction}>
+      {/* <form action={formAction}> */}
+      <form
+        action={(formData) => {
+          handledSuccess.current = false
+          formAction(formData)
+        }}
+        ref={formRef}
+      >
         <div>
           Title:
           <input
