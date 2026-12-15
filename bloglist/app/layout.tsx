@@ -1,3 +1,4 @@
+import "./globals.css"
 import AuthSessionProvider from "@/app/components/SessionProvider"
 import NavBar from "@/app/components/NavBar"
 import { NotificationProvider } from "@/app/components/NotificationContext"
