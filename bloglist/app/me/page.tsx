@@ -3,10 +3,12 @@ import { getCurrentUser } from "@/app/services/session"
 import { generateToken } from "@/app/actions/users"
 import Link from "next/link"
 import { markAsRead } from "@/app/actions/blogs"
+import { connection } from "next/server"
 
 export const instant = false
 
 const MePage = async () => {
+  await connection()
   const user = await getCurrentUser()
 
   if (!user) {

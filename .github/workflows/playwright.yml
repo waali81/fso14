@@ -47,6 +47,7 @@ jobs:
           echo "NEXTAUTH_SECRET secret exists: ${{ secrets.NEXTAUTH_SECRET != '' }}"
           echo "NEXTAUTH_URL secret exists: ${{ secrets.NEXTAUTH_URL != '' }}"
           echo ""
+          echo "Checking if DATABASE_URL is loaded from file:"
           if grep -q "DATABASE_URL=" .env.test; then
             echo "✓ DATABASE_URL found in .env.test"
           else
