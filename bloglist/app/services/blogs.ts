@@ -13,14 +13,19 @@ export const addBlog = async (title: string, author: string, url: string) => {
   if (!user) {
     throw new Error("Not logged in")
   }
-  
-  await db.insert(blogs).values({
-    title,
-    author,
-    url,
-    likes: 0,
-    userId: user.id,
-  })
+
+  const [newBlog] = await db
+    .insert(blogs)
+    .values({
+      title,
+      author,
+      url,
+      likes: 0,
+      userId: user.id,
+    })
+    .returning()
+
+  return { newBlog, userId: user.id }
 }
 
 export const getBlogById = async (id: number) => {

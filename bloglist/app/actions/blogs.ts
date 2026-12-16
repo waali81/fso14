@@ -4,6 +4,11 @@ import { redirect } from "next/navigation"
 import { addBlog, likeBlog } from "@/app/services/blogs"
 import { revalidatePath } from "next/cache"
 import { auth } from "@/auth"
+import { db } from "@/db"
+import { readingList } from "@/db/schema"
+import { and, eq } from "drizzle-orm"
+import { getBlogById } from "@/app/services/blogs"
+import { getCurrentUser } from "@/app/services/session"
 
 export const createBlog = async (
   prevState: {
@@ -55,7 +60,13 @@ export const createBlog = async (
     }
   }
 
-  await addBlog(title, author, url)
+  const { newBlog, userId } = await addBlog(title, author, url)
+
+  await db.insert(readingList).values({
+    userId,
+    blogId: newBlog.id,
+  })
+
   revalidatePath("/blogs")
 
   return {
@@ -76,4 +87,36 @@ export const likeBlogAction = async (formData: FormData) => {
 
   revalidatePath(`/blogs/${id}`)
   revalidatePath("/blogs")
+}
+
+export const addToReadingList = async (formData: FormData) => {
+  const user = await getCurrentUser()
+
+  if (!user) {
+    redirect("/login")
+  }
+
+  const blogId = Number(formData.get("id"))
+  const blog = await getBlogById(blogId)
+
+  if (!blog || blog.userId === user.id) {
+    return
+  }
+
+  const existing = await db.query.readingList.findFirst({
+    where: and(
+      eq(readingList.userId, user.id),
+      eq(readingList.blogId, blogId),
+    ),
+  })
+
+  if (!existing) {
+    await db.insert(readingList).values({
+      userId: user.id,
+      blogId,
+    })
+  }
+
+  revalidatePath(`/blogs/${blogId}`)
+  revalidatePath("/me")
 }

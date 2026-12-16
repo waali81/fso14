@@ -2,6 +2,8 @@ import { Suspense } from "react"
 import { notFound } from "next/navigation"
 import { getBlogById } from "@/app/services/blogs"
 import { likeBlogAction } from "@/app/actions/blogs"
+import { getCurrentUser } from "@/app/services/session"
+import { addToReadingList } from "@/app/actions/blogs"
 
 const BlogDetails = async ({
   params,
@@ -14,6 +16,11 @@ const BlogDetails = async ({
   if (!blog) {
     notFound()
   }
+
+  const user = await getCurrentUser()
+    const isOnReadingList = user?.readingList.some(
+      (item) => item.blogId === blog.id,
+    )
 
   return (
     <main className="max-w-4xl mx-auto px-6 py-8">
@@ -51,6 +58,27 @@ const BlogDetails = async ({
             Like
           </button>
         </form>
+        {user && user.id !== blog.userId && (
+          isOnReadingList ? (
+            <button
+              type="button"
+              disabled
+              className="bg-gray-400 text-white px-5 py-2 rounded-md mt-4 cursor-not-allowed"
+            >
+              Already in reading list
+            </button>
+          ) : (
+            <form action={addToReadingList}>
+              <input type="hidden" name="id" value={blog.id} />
+              <button
+                type="submit"
+                className="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-md mt-4"
+              >
+                Add to reading list
+              </button>
+            </form>
+          )
+        )}
       </div>
     </main>
   )

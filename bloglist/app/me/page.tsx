@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation"
 import { getCurrentUser } from "@/app/services/session"
 import { generateToken } from "@/app/actions/users"
+import Link from "next/link"
 
 export const instant = false
 
@@ -56,6 +57,32 @@ const MePage = async () => {
               Generate new token
             </button>
           </form>
+
+          <div className="border-t border-gray-200 dark:border-gray-700 pt-5 mt-5">
+            <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
+              Reading List
+            </h2>
+
+            {user.readingList.length > 0 ? (
+              <ul className="space-y-3">
+                {user.readingList.map((item) => (
+                  <li key={item.id}>
+                    <Link
+                      href={`/blogs/${item.blog.id}`}
+                      className="text-blue-700 dark:text-blue-400 hover:underline"
+                    >
+                      {item.blog.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-gray-500 dark:text-gray-400">
+                Your reading list is empty.
+              </p>
+            )}
+          </div>
+
         </div>
       </div>
     </div>
