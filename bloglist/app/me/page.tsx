@@ -2,6 +2,7 @@ import { redirect } from "next/navigation"
 import { getCurrentUser } from "@/app/services/session"
 import { generateToken } from "@/app/actions/users"
 import Link from "next/link"
+import { markAsRead } from "@/app/actions/blogs"
 
 export const instant = false
 
@@ -11,6 +12,9 @@ const MePage = async () => {
   if (!user) {
     redirect("/login")
   }
+
+  const unreadBlogs = user.readingList.filter((item) => !item.read)
+  const readBlogs = user.readingList.filter((item) => item.read)
 
   return (
     <div className="max-w-2xl mx-auto px-6 py-8">
@@ -63,10 +67,52 @@ const MePage = async () => {
               Reading List
             </h2>
 
-            {user.readingList.length > 0 ? (
+            <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">
+              Unread ({unreadBlogs.length})
+            </h3>
+
+            {unreadBlogs.length > 0 ? (
+              <ul className="space-y-3 mb-5">
+                {unreadBlogs.map((item) => (
+                  <li
+                    key={item.id}
+                    className="flex items-center justify-between gap-4 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg p-4 shadow-sm"
+                  >
+                    <Link
+                      href={`/blogs/${item.blog.id}`}
+                      className="text-blue-700 dark:text-blue-400 hover:underline"
+                    >
+                      {item.blog.title}
+                    </Link>
+
+                    <form action={markAsRead}>
+                      <input type="hidden" name="id" value={item.id} />
+                      <button
+                        type="submit"
+                        className="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded-md text-sm"
+                      >
+                        Mark as read
+                      </button>
+                    </form>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-gray-500 dark:text-gray-400 mb-5">
+                No unread blogs.
+              </p>
+            )}
+            <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">
+              Read ({readBlogs.length})
+            </h3>
+
+            {readBlogs.length > 0 ? (
               <ul className="space-y-3">
-                {user.readingList.map((item) => (
-                  <li key={item.id}>
+                {readBlogs.map((item) => (
+                  <li
+                    key={item.id}
+                    className="flex items-center justify-between gap-4 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg p-4 shadow-sm"
+                  >
                     <Link
                       href={`/blogs/${item.blog.id}`}
                       className="text-blue-700 dark:text-blue-400 hover:underline"
@@ -78,11 +124,10 @@ const MePage = async () => {
               </ul>
             ) : (
               <p className="text-gray-500 dark:text-gray-400">
-                Your reading list is empty.
+                No read blogs.
               </p>
             )}
           </div>
-
         </div>
       </div>
     </div>

@@ -120,3 +120,25 @@ export const addToReadingList = async (formData: FormData) => {
   revalidatePath(`/blogs/${blogId}`)
   revalidatePath("/me")
 }
+
+export const markAsRead = async (formData: FormData) => {
+  const user = await getCurrentUser()
+
+  if (!user) {
+    redirect("/login")
+  }
+
+  const readingListId = Number(formData.get("id"))
+
+  await db
+    .update(readingList)
+    .set({ read: true })
+    .where(
+      and(
+        eq(readingList.id, readingListId),
+        eq(readingList.userId, user.id),
+      ),
+    )
+
+  revalidatePath("/me")
+}
