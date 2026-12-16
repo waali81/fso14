@@ -11,6 +11,9 @@ jobs:
     timeout-minutes: 60
     runs-on: ubuntu-latest
 
+    env:
+      NODE_PATH: ${{ github.workspace }}/bloglist/node_modules
+
     steps:
       - uses: actions/checkout@v4
 
@@ -19,12 +22,15 @@ jobs:
           node-version: lts/*
 
       - name: Install dependencies
+        working-directory: ./bloglist
         run: npm ci
 
       - name: Install Playwright Browsers
+        working-directory: ./bloglist
         run: npx playwright install --with-deps chromium
 
       - name: Set up environment file
+        working-directory: ./bloglist
         run: |
           echo "DATABASE_URL=${{ secrets.DATABASE_URL }}" > .env.test
           echo "NEXTAUTH_SECRET=${{ secrets.NEXTAUTH_SECRET }}" >> .env.test
@@ -32,15 +38,15 @@ jobs:
           echo "NODE_ENV=test" >> .env.test
 
       - name: Verify environment setup
+        working-directory: ./bloglist
         run: |
           echo "Checking .env.test file:"
-          cat .env.test | sed 's/=.*/=***/' 
+          cat .env.test | sed 's/=.*/=***/'
           echo ""
           echo "DATABASE_URL secret exists: ${{ secrets.DATABASE_URL != '' }}"
           echo "NEXTAUTH_SECRET secret exists: ${{ secrets.NEXTAUTH_SECRET != '' }}"
           echo "NEXTAUTH_URL secret exists: ${{ secrets.NEXTAUTH_URL != '' }}"
           echo ""
-          echo "Checking if DATABASE_URL is loaded from file:"
           if grep -q "DATABASE_URL=" .env.test; then
             echo "✓ DATABASE_URL found in .env.test"
           else
@@ -48,14 +54,18 @@ jobs:
           fi
 
       - name: Run database migrations
+        working-directory: ./bloglist
+        env:
+          NODE_ENV: test
         run: npx drizzle-kit push
 
       - name: Run Playwright tests
-        run: npx playwright test
+        working-directory: ./bloglist
+        run: npx playwright test --config=../playwright.config.ts
 
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
           name: playwright-report
-          path: playwright-report/
+          path: bloglist/playwright-report/
           retention-days: 30
