@@ -18,6 +18,7 @@ export default defineConfig({
   },
   webServer: {
     command: "npm run dev",
+    cwd: "./bloglist",
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
   },
