@@ -15,7 +15,9 @@ const Notification = () => {
       : "bg-red-100 text-red-800 border-red-400"
 
   return (
-    <div className={`border px-4 py-2 rounded ${styles}`}>
+    <div
+      data-testid="notification"
+      className={`border px-4 py-2 rounded ${styles}`}>
       {message}
     </div>
   )

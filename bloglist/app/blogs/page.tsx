@@ -22,6 +22,7 @@ const BlogList = async ({
 
       <form className="flex gap-2 mb-8">
         <input
+          data-testid="filter-input"
           type="text"
           name="filter"
           defaultValue={filter || ""}
@@ -30,13 +31,14 @@ const BlogList = async ({
         />
         <button
           type="submit"
+          data-testid="search-button"
           className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-md"
         >
           Search
         </button>
       </form>
 
-      <div className="space-y-4">
+      <div data-testid="blogs-list" className="space-y-4">
         {blogs.map((blog) => (
           <div
             key={blog.id}
@@ -66,7 +68,7 @@ const BlogList = async ({
             </p>
 
             <p className="text-sm text-gray-500 dark:text-gray-400">
-              Likes: {blog.likes}
+              {blog.likes} likes
             </p>
           </div>
         ))}

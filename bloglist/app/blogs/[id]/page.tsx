@@ -24,12 +24,16 @@ const BlogDetails = async ({
 
   return (
     <main className="max-w-4xl mx-auto px-6 py-8">
-      <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 shadow-sm">
-        <h2 className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">
+      <div
+        data-testid="blog-detail"
+        className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 shadow-sm">
+        <h2
+          data-testid="blog-title"
+          className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">
           {blog.title}
         </h2>
 
-        <p className="text-gray-600 dark:text-gray-300 mb-2">
+        <p data-testid="blog-author" className="text-gray-600 dark:text-gray-300 mb-2">
           Author: {blog.author}
         </p>
 
@@ -72,6 +76,7 @@ const BlogDetails = async ({
               <input type="hidden" name="id" value={blog.id} />
               <button
                 type="submit"
+                data-testid="add-to-reading-list-button"
                 className="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-md mt-4"
               >
                 Add to reading list

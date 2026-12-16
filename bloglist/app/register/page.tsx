@@ -23,10 +23,13 @@ export default function RegisterPage() {
 
         <form action={formAction} className="space-y-5">
           <div>
-            <label className="block font-medium text-gray-700 dark:text-gray-200 mb-1">
+            <label
+              htmlFor="username"
+              className="block font-medium text-gray-700 dark:text-gray-200 mb-1">
               Username
             </label>
             <input
+              id="username"
               type="text"
               name="username"
               autoComplete="username"
@@ -34,13 +37,21 @@ export default function RegisterPage() {
               defaultValue={state.values.username}
               className="w-full bg-white dark:bg-gray-700 text-gray-900 dark:text-white border border-gray-300 dark:border-gray-600 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
+            {state.error && state.error.includes("Username") && (
+              <p data-testid="username-error" className="text-red-600 text-sm">
+                {state.error}
+              </p>
+            )}
           </div>
 
           <div>
-            <label className="block font-medium text-gray-700 dark:text-gray-200 mb-1">
+            <label
+              htmlFor="name"
+              className="block font-medium text-gray-700 dark:text-gray-200 mb-1">
               Name
             </label>
             <input
+              id="name"
               type="text"
               name="name"
               autoComplete="name"
@@ -51,10 +62,13 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label className="block font-medium text-gray-700 dark:text-gray-200 mb-1">
+            <label
+              htmlFor="password"
+              className="block font-medium text-gray-700 dark:text-gray-200 mb-1">
               Password
             </label>
             <input
+              id="password"
               type="password"
               name="password"
               autoComplete="new-password"
@@ -64,20 +78,29 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label className="block font-medium text-gray-700 dark:text-gray-200 mb-1">
-              Confirm password
+            <label
+              htmlFor="passwordConfirm"
+              className="block font-medium text-gray-700 dark:text-gray-200 mb-1">
+              Confirm Password
             </label>
             <input
+              id="passwordConfirm"
               type="password"
               name="passwordConfirm"
               autoComplete="new-password"
               required
               className="w-full bg-white dark:bg-gray-700 text-gray-900 dark:text-white border border-gray-300 dark:border-gray-600 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
+            {state.error && state.error.includes("match") && (
+              <p data-testid="passwordConfirm-error" className="text-red-600 text-sm">
+                {state.error}
+              </p>
+            )}
           </div>
 
           <button
             type="submit"
+            data-testid="register-button"
             className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-md"
           >
             Register

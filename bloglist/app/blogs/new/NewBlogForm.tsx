@@ -45,10 +45,13 @@ const NewBlogForm = () => {
           className="space-y-5"
         >
           <div>
-            <label className="block font-medium text-gray-700 dark:text-gray-200 mb-1">
+            <label
+              htmlFor="title"
+              className="block font-medium text-gray-700 dark:text-gray-200 mb-1">
               Title
             </label>
             <input
+            id="title"
               type="text"
               name="title"
               defaultValue={state.values?.title}
@@ -62,10 +65,13 @@ const NewBlogForm = () => {
           </div>
 
           <div>
-            <label className="block font-medium text-gray-700 dark:text-gray-200 mb-1">
+            <label
+              htmlFor="author"
+              className="block font-medium text-gray-700 dark:text-gray-200 mb-1">
               Author
             </label>
             <input
+              id="author"
               type="text"
               name="author"
               defaultValue={state.values?.author}
@@ -79,10 +85,13 @@ const NewBlogForm = () => {
           </div>
 
           <div>
-            <label className="block font-medium text-gray-700 dark:text-gray-200 mb-1">
+            <label
+              htmlFor="url"
+              className="block font-medium text-gray-700 dark:text-gray-200 mb-1">
               URL
             </label>
             <input
+              id="url"
               type="text"
               name="url"
               defaultValue={state.values?.url}
@@ -97,6 +106,7 @@ const NewBlogForm = () => {
 
           <button
             type="submit"
+            data-testid="create-blog-button"
             className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-md"
           >
             Create

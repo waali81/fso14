@@ -3,10 +3,12 @@
 import { signIn } from "next-auth/react"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
+import { useNotification } from "@/app/components/NotificationContext"
 
 export default function LoginPage() {
   const router = useRouter()
   const [error, setError] = useState("")
+  const { showNotification } = useNotification()
 
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -21,6 +23,7 @@ export default function LoginPage() {
     if (result?.error) {
       setError("Invalid username or password")
     } else {
+      showNotification("Logged in successfully", "success")
       router.push("/")
       router.refresh()
     }
@@ -34,15 +37,18 @@ export default function LoginPage() {
         </h2>
 
         {error && (
-          <p className="text-red-600 dark:text-red-400 text-sm mb-4">{error}</p>
+          <p data-testid="error-message" className="text-red-600 dark:text-red-400 text-sm mb-4">{error}</p>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="block font-medium text-gray-700 dark:text-gray-200 mb-1">
+            <label
+              htmlFor="username"
+              className="block font-medium text-gray-700 dark:text-gray-200 mb-1">
               Username
             </label>
             <input
+              id="username"
               type="text"
               name="username"
               autoComplete="username"
@@ -52,10 +58,13 @@ export default function LoginPage() {
           </div>
 
           <div>
-            <label className="block font-medium text-gray-700 dark:text-gray-200 mb-1">
+            <label
+              htmlFor="password"
+              className="block font-medium text-gray-700 dark:text-gray-200 mb-1">
               Password
             </label>
             <input
+              id="password"
               type="password"
               name="password"
               autoComplete="current-password"
@@ -66,6 +75,7 @@ export default function LoginPage() {
 
           <button
             type="submit"
+            data-testid="login-button"
             className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-md"
           >
             Login

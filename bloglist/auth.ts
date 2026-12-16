@@ -21,6 +21,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           where: eq(users.username, credentials.username as string),
         })
 
+        console.log("Login username:", credentials.username)
+        console.log("User found:", !!user)
+        console.log("Password hash exists:", !!user?.passwordHash)
+
         if (!user || !user.passwordHash) {
           return null
         }
@@ -29,6 +33,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           credentials.password as string,
           user.passwordHash,
         )
+
+        console.log("Password valid:", isValid)
 
         if (!isValid) {
           return null

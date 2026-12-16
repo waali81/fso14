@@ -23,17 +23,17 @@ const MePage = async () => {
           My profile
         </h1>
 
-        <div className="space-y-3 mb-6">
-          <p className="text-gray-700 dark:text-gray-200">
+        <div data-testid="user-profile" className="space-y-3 mb-6">
+          <p data-testid="user-name" className="text-gray-700 dark:text-gray-200">
             <span className="font-medium">Name:</span> {user.name}
           </p>
 
-          <p className="text-gray-700 dark:text-gray-200">
+          <p data-testid="user-username" className="text-gray-700 dark:text-gray-200">
             <span className="font-medium">Username:</span> {user.username}
           </p>
         </div>
 
-        <div className="border-t border-gray-200 dark:border-gray-700 pt-5">
+        <div data-testid="api-token-section" className="border-t border-gray-200 dark:border-gray-700 pt-5">
           <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
             API token
           </h2>
@@ -43,12 +43,12 @@ const MePage = async () => {
               <p className="text-gray-700 dark:text-gray-200 font-medium mb-2">
                 Current token:
               </p>
-              <p className="text-gray-700 dark:text-gray-200 break-all">
-                {user.token}
+              <p data-testid="token-display" className="text-gray-700 dark:text-gray-200 break-all">
+                <code data-testid="api-token">{user.token}</code>
               </p>
             </div>
           ) : (
-            <p className="text-gray-500 dark:text-gray-400 mb-4">
+            <p data-testid="no-token-message" className="text-gray-500 dark:text-gray-400 mb-4">
               No API token generated yet.
             </p>
           )}
@@ -56,13 +56,14 @@ const MePage = async () => {
           <form action={generateToken}>
             <button
               type="submit"
+              data-testid="generate-token-button"
               className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md"
             >
               Generate new token
             </button>
           </form>
 
-          <div className="border-t border-gray-200 dark:border-gray-700 pt-5 mt-5">
+          <div data-testid="reading-list-section" className="border-t border-gray-200 dark:border-gray-700 pt-5 mt-5">
             <h2 className="text-xl font-semibold mb-3 text-gray-900 dark:text-white">
               Reading List
             </h2>
@@ -72,7 +73,7 @@ const MePage = async () => {
             </h3>
 
             {unreadBlogs.length > 0 ? (
-              <ul className="space-y-3 mb-5">
+              <ul data-testid="unread-section" className="space-y-3 mb-5">
                 {unreadBlogs.map((item) => (
                   <li
                     key={item.id}
@@ -89,6 +90,7 @@ const MePage = async () => {
                       <input type="hidden" name="id" value={item.id} />
                       <button
                         type="submit"
+                        data-testid={`mark-read-${item.id}`}
                         className="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded-md text-sm"
                       >
                         Mark as read
@@ -98,9 +100,15 @@ const MePage = async () => {
                 ))}
               </ul>
             ) : (
-              <p className="text-gray-500 dark:text-gray-400 mb-5">
-                No unread blogs.
+              <p
+                data-testid="empty-reading-list"
+                className="text-gray-500 dark:text-gray-400 mb-5"
+              >
+                <span data-testid="no-unread-blogs">No unread blogs.</span>
               </p>
+/*               <p data-testid="no-unread-blogs" className="text-gray-500 dark:text-gray-400 mb-5">
+                No unread blogs.
+              </p> */
             )}
             <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">
               Read ({readBlogs.length})

@@ -29,7 +29,7 @@ export default function NavBar() {
             </Link>
 
             <Link href="/me" className="hover:text-blue-400">
-              Me
+              me
             </Link>
 
             <div className="ml-auto flex items-center gap-4">
@@ -47,13 +47,13 @@ export default function NavBar() {
         ) : (
           <div className="ml-auto flex items-center gap-4">
             <Link href="/login" className="hover:text-blue-400">
-              Login
+              login
             </Link>
 
             <Link
               href="/register"
               className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-md">
-              Register
+              register
             </Link>
           </div>
         )}
