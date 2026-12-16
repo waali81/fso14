@@ -24,10 +24,12 @@ export default function NavBar() {
         {session ? (
           <>
             <Link
-              href="/blogs/new"
-              className="hover:text-blue-400"
-            >
+              href="/blogs/new" className="hover:text-blue-400">
               Create a new blog
+            </Link>
+
+            <Link href="/me" className="hover:text-blue-400">
+              Me
             </Link>
 
             <div className="ml-auto flex items-center gap-4">
@@ -37,8 +39,7 @@ export default function NavBar() {
 
               <button
                 onClick={() => signOut()}
-                className="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-md"
-              >
+                className="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-md">
                 Logout
               </button>
             </div>
@@ -51,8 +52,7 @@ export default function NavBar() {
 
             <Link
               href="/register"
-              className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-md"
-            >
+              className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-md">
               Register
             </Link>
           </div>
