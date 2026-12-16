@@ -1,5 +1,3 @@
-/* import { defineConfig } from "@playwright/test"
-import dotenv from "dotenv" */
 import { defineConfig } from "./bloglist/node_modules/@playwright/test"
 import dotenv from "./bloglist/node_modules/dotenv"
 
